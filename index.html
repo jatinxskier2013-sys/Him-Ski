@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIMSKI - Himalayan Ski Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:white;background:#071a2b}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#102b40}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#9eeaff}
+.login{border:1px solid #9eeaff;padding:10px 17px;border-radius:22px;color:white}
+.hero{min-height:590px;padding:55px 7%;background:linear-gradient(90deg,rgba(3,19,34,.9),rgba(3,19,34,.2)),url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;flex-direction:column;justify-content:center}
+.tag{color:#9eeaff;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(48px,10vw,90px);margin:15px 0}
+.hero p{font-size:18px;max-width:470px;line-height:1.6}
+.btn{border:0;border-radius:10px;padding:15px 22px;background:#8ee8ff;color:#082239;font-size:16px;font-weight:bold;margin:8px 8px 8px 0}
+section{padding:35px 6%}
+h2{font-size:27px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#123149;border:1px solid #31566e;border-radius:15px;padding:22px}
+.card h3{color:#9eeaff}
+.card p{color:#c4d8e5;line-height:1.5}
+.card button{width:100%;margin-top:12px}
+.selected{border:2px solid #8ee8ff}
+.status{background:#102b40;padding:20px;border-radius:14px;line-height:1.8}
+footer{text-align:center;padding:25px;color:#a9c4d5;background:#061421}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">❄ HIMSKI</div>
+<div class="login">👤 Login</div>
+</header>
+
+<div class="hero">
+<div class="tag">THE HIMALAYAN ADVENTURE</div>
+<h1>RIDE THE<br>SNOW.</h1>
+<p>Explore the mountains. Race your friends. Perform incredible stunts. Your Himalayan adventure starts here.</p>
+<div>
+<button class="btn" onclick="document.getElementById('modes').scrollIntoView({behavior:'smooth'})">START ADVENTURE →</button>
+</div>
+</div>
+
+<section id="modes">
+<h2>CHOOSE YOUR GAME MODE</h2>
+<div class="cards">
+<div class="card">
+<h3>🎿 SINGLE PLAYER</h3>
+<p>Practice skiing, jumps and amazing tricks on your own.</p>
+<button class="btn" onclick="choose('Single Player')">PLAY SOLO</button>
+</div>
+<div class="card">
+<h3>👥 MULTIPLAYER</h3>
+<p>Create a private room and play with your friends.</p>
+<button class="btn" onclick="choose('Multiplayer')">PLAY WITH FRIENDS</button>
+</div>
+<div class="card">
+<h3>🏔 OPEN WORLD</h3>
+<p>Explore the mountain world and discover other players.</p>
+<button class="btn" onclick="choose('Open World')">EXPLORE WORLD</button>
+</div>
+</div>
+</section>
+
+<section>
+<h2>SELECT YOUR MOUNTAIN</h2>
+<div class="cards">
+<div class="card"><h3>🏔 SOLANG VALLEY</h3><p>Manali, Himachal Pradesh</p><button class="btn" onclick="mountain('Solang Valley')">SELECT MAP</button></div>
+<div class="card"><h3>❄ GULMARG</h3><p>Kashmir, India</p><button class="btn" onclick="mountain('Gulmarg')">SELECT MAP</button></div>
+<div class="card"><h3>🌨 AULI</h3><p>Uttarakhand, India</p><button class="btn" onclick="mountain('Auli')">SELECT MAP</button></div>
+</div>
+</section>
+
+<section>
+<h2>YOUR ADVENTURE</h2>
+<div class="status" id="status">Game Mode: Not selected<br>Mountain: Not selected<br><br>Choose a mode and mountain to begin.</div>
+</section>
+
+<footer>© 2026 HIMSKI • HIMALAYAN SKI ADVENTURE</footer>
+
+<script>
+let mode="Not selected";
+let map="Not selected";
+function choose(value){
+mode=value;
+update();
+}
+function mountain(value){
+map=value;
+update();
+}
+function update(){
+document.getElementById("status").innerHTML=
+"Game Mode: "+mode+"<br>Mountain: "+map+
+"<br><br>"+(mode!=="Not selected"&&map!=="Not selected"?
+"Your selection is ready! 3D gameplay will be added in Part 2.":
+"Please select a game mode and mountain.");
+}
+</script>
+</body>
+</html>
