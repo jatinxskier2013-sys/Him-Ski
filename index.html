@@ -115,7 +115,13 @@ background:#8ee8ff;
 </div>
 <script>
 document.querySelector("#himski-game button").onclick=function(){
-document.querySelector("#himski-game p").innerText="HIMSKI GAME STARTED!";
+document.querySelector("#himski-game").innerHTML=`
+<h1>❄ HIMSKI 3D ❄</h1>
+<h2>SKI ADVENTURE</h2>
+<div style="font-size:70px">⛷️</div>
+<p>🏔️ WELCOME TO SNOW MOUNTAIN</p>
+<button onclick="location.reload()">BACK</button>
+`;
 };
 </script>
 <style>
