@@ -118,5 +118,19 @@ document.querySelector("#himski-game button").onclick=function(){
 document.querySelector("#himski-game p").innerText="HIMSKI GAME STARTED!";
 };
 </script>
+<style>
+#himski-game{
+min-height:75vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(#8acbea,#eafaff,#ffffff);
+color:#09243a;
+}
+@media(orientation:landscape){
+#himski-game{min-height:100vh}
+}
+</style>
 </body>
 </html>
