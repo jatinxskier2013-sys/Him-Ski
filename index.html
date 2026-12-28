@@ -110,8 +110,7 @@ border-radius:15px;
 background:#8ee8ff;
 <h2>HIMSKI 3D</h2>
 <p>3D Ski Adventure Loading...</p>
-<button onclick="alert('HIMSKI Game Starting!')">START GAME</button>
-</div>
+<button id="himski-start">START GAME</button>
 <script>
 document.querySelector("#himski-game button").onclick=function(){
 document.querySelector("#himski-game").innerHTML=`
@@ -137,5 +136,11 @@ color:#09243a;
 #himski-game{min-height:100vh}
 }
 </style>
+<script>
+document.getElementById("himski-start").onclick = function () {
+  document.getElementById("himski-game").innerHTML =
+    "<h1>❄ HIMSKI 3D ❄</h1><p>Game screen ready!</p><button onclick='location.reload()'>BACK</button>";
+};
+</script>
 </body>
 </html>
